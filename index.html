@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaçalım Burdan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #38bdf8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yes-btn {
+            background-color: #10b981;
+            color: white;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+        }
+
+        #yes-btn:hover {
+            background-color: #059669;
+            transform: scale(1.05);
+        }
+
+        #no-btn {
+            background-color: #ef4444;
+            color: white;
+            position: absolute;
+            left: 55%;
+            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+        }
+
+        #success-message {
+            display: none;
+            font-size: 1.5rem;
+            color: #10b981;
+            margin-top: 1rem;
+            font-weight: bold;
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-box">
+        <h1>Kaçalım Burdan</h1>
+        <p>Perşembe, Cuma uzayalım mı buralardan?</p>
+        
+        <div class="btn-group">
+            <button id="yes-btn" onclick="celebrate()">Evet</button>
+            <button id="no-btn" onmouseover="escape()">Hayır</button>
+        </div>
+        
+        <div id="success-message">Konum at, bavulu topluyorum! 🚀✨</div>
+    </div>
+
+    <script>
+        function escape() {
+            const noBtn = document.getElementById('no-btn');
+            
+            // Ekran sınırları içinde rastgele yeni koordinatlar hesapla
+            const padding = 20;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            // Butonu body'e göre serbest bırak ve uçur
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function celebrate() {
+            // Hayır butonunu gizle, evet'i sabitle
+            document.getElementById('no-btn').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+            
+            // Arka planı biraz daha canlandır
+            document.body.style.backgroundColor = '#020617';
+        }
+    </script>
+</body>
+</html>
